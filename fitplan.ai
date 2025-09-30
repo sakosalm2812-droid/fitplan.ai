@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitPlan.ai</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; background:#fff; }
+  header { text-align:center; padding:50px; background:linear-gradient(135deg, #2980B9, #27AE60, #F39C12, #9B59B6); color:#fff; animation: colorCycle 10s infinite; }
+  @keyframes colorCycle {
+    0%{color:#2980B9;}25%{color:#27AE60;}50%{color:#F39C12;}75%{color:#9B59B6;}100%{color:#2980B9;}
+  }
+  h1 { font-size:2.5em; }
+  h2 { font-size:1.5em; margin-bottom:30px; }
+  button { background:linear-gradient(90deg,#F39C12,#9B59B6); border:none; padding:15px 30px; font-size:1.2em; color:white; border-radius:10px; cursor:pointer; }
+  .container { max-width:900px; margin:auto; padding:20px; }
+  .card { background:#f1f1f1; margin:15px 0; padding:20px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+  label { display:block; margin:10px 0 5px; font-weight:bold; }
+  input, select { width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1px solid #ccc; }
+  .discount { display:flex; gap:10px; align-items:center; margin-bottom:20px; }
+  .quote { background:#fff0f5; padding:15px; border-radius:10px; margin-top:20px; font-style:italic; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💪 Transform Your Body. 🧠 Transform Your Life.</h1>
+  <h2>AI-powered fitness, daily routine, and study plans made just for you.</h2>
+  <button>🚀 Get Started</button>
+</header>
+
+<div class="container">
+
+  <!-- Main Options -->
+  <div class="card">
+    <h3>Choose Your Plan 🔥⏰⚡</h3>
+    <select id="mainPlan">
+      <option value="fitness">🔥 Fitness Plan Only</option>
+      <option value="routine">⏰ Daily Routine Plan Only</option>
+      <option value="combined">⚡ Both Combined</option>
+    </select>
+  </div>
+
+  <!-- Fitness Questionnaire -->
+  <div class="card">
+    <h3>Fitness Questions 🏋️‍♂️</h3>
+    <label>👤 Age</label>
+    <input type="number" placeholder="Enter your age">
+    <label>Gender</label>
+    <select><option>Male</option><option>Female</option></select>
+    <label>Height (cm)</label>
+    <input type="number" placeholder="Enter height">
+    <label>Weight (kg)</label>
+    <input type="number" placeholder="Enter weight">
+    <label>Goal Weight</label>
+    <input type="number" placeholder="Enter goal weight">
+    <label>🎯 Main Goal</label>
+    <select><option>Lose</option><option>Gain</option><option>Maintain</option></select>
+    <label>🏋️ Body Goal</label>
+    <select><option>Muscular</option><option>Lean physique</option><option>Slimmer</option><option>General fitness</option></select>
+    <label>🏠 Training Location</label>
+    <select><option>Home</option><option>Gym</option><option>Outdoor</option><option>Mixed</option></select>
+    <label>🏋️‍♂️ Workout Equipment</label>
+    <select><option>With Equipment</option><option>Without Equipment</option></select>
+    <label>⏱️ Workout Time</label>
+    <select><option>15 mins</option><option>30 mins</option><option>45 mins</option><option>60+ mins</option></select>
+    <label>💥 Difficulty</label>
+    <select><option>Easy</option><option>Moderate</option><option>Intense</option></select>
+    <label>🍎 Diet Preference</label>
+    <select><option>Vegetarian</option><option>Vegan</option><option>Halal</option><option>Keto</option></select>
+    <label>💤 Sleep Hours</label>
+    <input type="number" placeholder="Hours per night">
+    <label>🔥 Motivation Level</label>
+    <input type="range" min="1" max="10">
+  </div>
+
+  <!-- Daily Routine -->
+  <div class="card">
+    <h3>Daily Routine Questions ⏰</h3>
+    <label>🌅 Wake-up Time</label>
+    <input type="time">
+    <label>🌙 Sleep Time</label>
+    <input type="time">
+    <label>💼 Work/School Hours</label>
+    <input type="text" placeholder="Enter hours">
+    <label>🕒 Free Hours per Day</label>
+    <input type="number">
+    <label>📱 Most Time Spent On</label>
+    <input type="text" placeholder="Scrolling, gaming, etc.">
+    <label>❌ Habits to Quit</label>
+    <input type="text">
+    <label>✅ Habits to Replace With</label>
+    <input type="text">
+    <label>💡 Priority Goal</label>
+    <select><option>Grades</option><option>Discipline</option><option>Business</option><option>Reading</option><option>Fitness</option><option>Glow-up</option><option>Religion</option></select>
+  </div>
+
+  <!-- Payment & Discount -->
+  <div class="card">
+    <h3>Payment 💳</h3>
+    <p>Show BMI 📊 + daily calories 🔢 for free</p>
+    <p>Unlock full program + PDF 📄 for $12.63 via Payoneer (Mastercard supported)</p>
+    <div class="discount">
+      <input type="text" id="discount" placeholder="🎁 Got a discount code?">
+      <button onclick="applyDiscount()">Apply</button>
+    </div>
+    <p id="discountMsg"></p>
+  </div>
+
+  <!-- Motivational Quote -->
+  <div class="quote">
+    💬 "Discipline = Freedom" – Daily Quote Placeholder
+  </div>
+
+</div>
+
+<script>
+function applyDiscount(){
+  const code = document.getElementById('discount').value;
+  const msg = document.getElementById('discountMsg');
+  if(code.toUpperCase() === 'AESTHETICS'){
+    msg.innerHTML = "✅ Discount applied! You saved 15% 💸";
+  } else {
+    msg.innerHTML = "❌ Invalid code";
+  }
+}
+</script>
+
+</body>
+</html>
